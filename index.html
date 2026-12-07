@@ -473,17 +473,17 @@ a<!DOCTYPE html>
         img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
         ctaText: "See Step Guide",
         ctaAction: () => openGuideModal("account")
-      },
-      {
+      }, {
         tag: "MOBILE HUB",
         title: "Official <span>TEAM7.apk</span> ও চ্যানেল আপডেট",
         desc: "সর্বশেষ আপডেট, লাইভ স্ট্রিম ও ঘোষণা পেতে অফিশিয়াল অ্যাপ এবং আমাদের YouTube, Facebook, Discord ও Telegram যুক্ত থাকুন।",
         img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-        ctaText: "Download TEAM7.apk",
+        ctaText: "Get APK",
         ctaAction: () => {
-          const link = document.createElement("a");
-          link.href = "https://github.com/maruf377m/team7-esports/raw/refs/heads/main/Team%207%20Esports.apk";
-          link.download = "Team 7 Esports.apk";
+          window.location.href = "https://github.com/maruf377m/team7-esports/raw/refs/heads/main/Team%207%20Esports.apk";
+        }
+      }
+
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
