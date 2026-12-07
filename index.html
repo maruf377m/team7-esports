@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta name="google-site-verification" content="QIF-tG7HyfI7361w2RW75D7xyIoSikDM2RlzrGCBQ5s" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team 7 eSports — Official Hub & APK Download</title>
+  <title>Team7 Esports — Official Tournament & Menu Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg: #0d0f14;
-      --card: #161a24;
-      --card-border: #262c3d;
-      --accent: #ffcc00;
-      --accent-hover: #e6b800;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --success: #22c55e;
+      --bg-dark: #070a12;
+      --bg-card: rgba(15, 23, 42, 0.86);
+      --bg-card-hover: rgba(23, 35, 62, 0.96);
+      --border: rgba(56, 189, 248, 0.22);
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.45);
+      --purple: #a855f7;
+      --gold: #facc15;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * {
@@ -23,184 +30,805 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2030 0%, var(--bg) 60%);
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg-dark);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+      overflow-x: hidden;
       min-height: 100vh;
-      padding: 24px 16px 48px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    header.hero {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(255, 204, 0, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(255, 204, 0, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+    body.fx-off #fxCanvas,
+    body.fx-off .cyber-grid,
+    body.fx-off .banner-ring,
+    body.fx-off .pulse-dot,
+    body.fx-off .shimmer-btn::after {
+      display: none;
     }
 
-    h1 {
-      font-size: 2rem;
-      color: var(--accent);
-      margin-bottom: 10px;
+    body.fx-off * {
+      animation: none !important;
+      transition-duration: 0.08s !important;
     }
 
-    .subtitle {
-      color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 22px;
-      font-size: 1rem;
-    }
-
-    .actions {
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      justify-content: center;
+      padding: 10px 18px;
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 10px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      color: var(--text);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.8px;
     }
 
-    .btn:hover {
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: grid;
+      place-items: center;
+      color: #050811;
+      font-size: 15px;
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fx-toggle {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fx-toggle:hover {
+      background: rgba(168, 85, 247, 0.28);
       transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #111318;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: #202636;
+    .burger {
+      display: none;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border);
       color: var(--text);
-      border: 1px solid var(--card-border);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+    /* Main Container */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 20px;
+    /* Top Post-Style Animated Banner Carousel */
+    .banner-shell {
+      position: relative;
+      border-radius: 18px;
+      padding: 2px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .card h2 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 10px;
+    .banner-ring {
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(
+        from 0deg,
+        var(--cyan),
+        var(--purple),
+        var(--gold),
+        var(--cyan)
+      );
+      animation: spinBorder 7s linear infinite;
     }
 
-    .card p,
-    .card li {
-      color: var(--text);
-      font-size: 0.95rem;
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
     }
 
-    .card ul {
-      padding-left: 18px;
+    .banner-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 16px;
+      background: #0c1322;
+      overflow: hidden;
+      min-height: 205px;
+      display: flex;
+      align-items: center;
     }
 
-    .card li {
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.42) saturate(1.25);
+      transform: scale(1.02);
+      animation: kenBurns 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translateX(0); }
+      100% { transform: scale(1.1) translateX(-14px); }
+    }
+
+    .banner-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(7, 10, 18, 0.94) 15%, rgba(7, 10, 18, 0.65) 60%, rgba(7, 10, 18, 0.85) 100%);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      padding: 22px 24px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      animation: slideFadeIn 0.45s ease;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .banner-title {
+      font-size: clamp(21px, 3.2vw, 30px);
+      font-weight: 700;
+      line-height: 1.25;
       margin-bottom: 6px;
     }
 
-    .status {
-      color: var(--success);
-      font-weight: 600;
+    .banner-title span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    footer {
-      text-align: center;
+    .banner-desc {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 610px;
+    }
+
+    .banner-cta-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #04101c;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .carousel-controls {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot-btn.active {
+      width: 24px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .banner-progress {
+      position: relative;
+      z-index: 3;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .banner-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transition: width 0.1s linear;
+    }
+
+    /* Above-the-Fold Account & Registration Guide Strip */
+    .quick-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .strip-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e0f2fe;
+    }
+
+    .strip-title i {
+      color: var(--gold);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-card {
+      background: rgba(9, 14, 26, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.16);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .step-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .step-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .step-card p {
+      font-size: 13px;
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 28px;
+    }
+
+    /* Official Channels Bar */
+    .channels-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .channels-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ch-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.1);
+    }
+
+    .ch-yt { background: linear-gradient(135deg, #dc2626, #991b1b); box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3); }
+    .ch-fb { background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3); }
+    .ch-dc { background: linear-gradient(135deg, #6366f1, #4338ca); box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3); }
+    .ch-tg { background: linear-gradient(135deg, #0ea5e9, #0369a1); box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3); }
+
+    /* Section Tabs & Panels */
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      border-color: var(--cyan);
+      color: var(--text);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+    }
+
+    .panel {
+      display: none;
+      animation: slideFadeIn 0.32s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* 3D Tilt Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .tilt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .st-open { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .st-soon { background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4); }
+    .st-full { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .tilt-card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .tilt-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(7, 10, 18, 0.65);
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+
+    /* Rules Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      border-color: var(--purple);
+      color: #f3e8ff;
+      background: rgba(168, 85, 247, 0.2);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rules-list li {
+      background: rgba(9, 14, 26, 0.78);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 13, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      animation: slideFadeIn 0.25s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #070a12;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 300;
+      background: #0f172a;
+      border: 1px solid var(--green);
+      color: #dcfce7;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 820px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .burger {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: 12px;
+        right: 12px;
+        background: #0c1322;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge">Official Release • v1.0.0</div>
-      <h1>Team 7 eSports</h1>
-      <p class="subtitle">
-        অফিশিয়াল অ্যাপ ডাউনলোড করুন, আপকামিং টুর্নামেন্ট ও ম্যাচে যুক্ত হোন এবং লাইভ রেজাল্ট ও পয়েন্ট টেবিল দেখুন।
-      </p>
-      <div class="actions">
-        <a
-          href="https://github.com/maruf377m/team7-esports/raw/refs/heads/main/Team%207%20eSports.apk"
-          class="btn btn-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          APK ডাউনলোড (v1.0.0)
-        </a>
-        <a href="#features" class="btn btn-secondary">ফিচার ও নিয়মাবলি</a>
-      </div>
-    </header>
+  <canvas id="fxCanvas"></canvas>
+  <div class="cyber-grid"></div>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h2>অ্যাপের মূল ফিচার</h2>
-        <ul>
-          <li>সহজে টুর্নামেন্ট ও ম্যাচে জয়েন করার সুবিধা</li>
-          <li>ম্যাচ রেজাল্ট ও ফাইনাল স্ট্যান্ডিংস আপডেট</li>
-          <li>ইউজার প্রোফাইল ও ওয়ালেট হিস্ট্রি</li>
-          <li><span class="status">Active:</span> v1.0.0 রিলিজ লাইভ</li>
-        </ul>
-      </div>
+  <header class="topbar">
+    <a href="#top" class="brand" onclick="switchTab('tournaments')">
+      <span class="brand-badge"><i class="fa-solid fa-bolt"></i></span>
+      <span>TEAM7 ESPORTS</span>
+    </a>
 
-      <div class="card">
-        <h2>টুর্নামেন্ট গাইডলাইন</h2>
-        <ul>
-          <li>নির্ধারিত সময়ের আগে ম্যাচ রুমে প্রবেশ করুন</li>
-          <li>ফেয়ার প্লে বজায় রাখুন ও কোনো হ্যাক/গ্লিচ ব্যবহার করবেন না</li>
-          <li>ম্যাচ শেষে স্ক্রিনশট বা রেজাল্ট সংরক্ষণ করুন</li>
-          <li>নতুন আপডেট এলে এই পেজ থেকেই APK নিন</li>
-        </ul>
-      </div>
-    </section>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-tab="tournaments" onclick="switchTab('tournaments')">Tournaments</button>
+      <button class="nav-btn" data-tab="rules" onclick="switchTab('rules')">Rules</button>
+      <button class="nav-btn" data-tab="download" onclick="switchTab('download')">Download APK</button>
+      <button class="nav-btn" data-tab="guide" onclick="switchTab('guide')">How to Use</button>
+    </nav>
 
-    <footer>
-      &copy; 2026 Team 7 eSports. Hosted on GitHub Pages.
-    </footer>
-  </div>
-</body>
-</html>
+    <div class="top-actions">
+      <button class="fx-toggle" id="fxToggleBtn" onclick="toggleAnimations()">ANIMATION: ON</button>
+      <button class="burger" id="burgerBtn" aria-label="Menu" onclick="toggleNav(
