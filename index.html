@@ -466,6 +466,7 @@ a<!DOCTYPE html>
         ctaAction: () => openJoinModal()
       },
       {
+              {
         tag: "EASY ONBOARDING",
         title: "মাত্র ৩ ধাপে <span>অ্যাকাউন্ট ও রেজিস্ট্রেশন</span>",
         desc: "অযথা ঝামেলা ছাড়াই প্রোফাইল তৈরি করুন, ম্যাচ সিলেক্ট করুন এবং নির্ধারিত সময়ে Room ID সংগ্রহ করুন।",
@@ -478,8 +479,17 @@ a<!DOCTYPE html>
         title: "Official <span>TEAM7.apk</span> ও চ্যানেল আপডেট",
         desc: "সর্বশেষ আপডেট, লাইভ স্ট্রিম ও ঘোষণা পেতে অফিশিয়াল অ্যাপ এবং আমাদের YouTube, Facebook, Discord ও Telegram যুক্ত থাকুন।",
         img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-         <a href="https://github.com/maruf377m/team7-esports/raw/refs/heads/main/Team%207%20Esports.apk" download>Download TEAM7.apk</a>
+        ctaText: "Download TEAM7.apk",
+        ctaAction: () => {
+          const link = document.createElement("a");
+          link.href = "https://github.com/maruf377m/team7-esports/raw/refs/heads/main/Team%207%20Esports.apk";
+          link.download = "Team 7 Esports.apk";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
       }
+
 
     const TOURNAMENTS = [
       {
